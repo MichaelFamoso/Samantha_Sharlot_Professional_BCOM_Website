@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samantha Sharlot — Professional Persona</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF7F2;
+  --warm-white: #FFFDF9;
+  --sand: #E8E0D4;
+  --terracotta: #B85042;
+  --terracotta-light: #D4776B;
+  --sage: #7A9E7E;
+  --sage-light: #A7C4AA;
+  --charcoal: #2C2C2C;
+  --muted: #6B6560;
+  --gold: #C5A258;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--sand);
+  padding: 0 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
+nav .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--terracotta); letter-spacing: 0.02em; }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav a { text-decoration: none; color: var(--muted); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+nav a:hover { color: var(--terracotta); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  background: linear-gradient(160deg, var(--cream) 0%, #F3EDE5 50%, var(--sand) 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(184,80,66,0.06) 0%, transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(122,158,126,0.06) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 720px; }
+.hero .initials {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--terracotta);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 700; color: var(--terracotta);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease both;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.6rem; font-weight: 700;
+  line-height: 1.15;
+  color: var(--charcoal);
+  animation: fadeUp 0.8s ease 0.15s both;
+}
+.hero .tagline {
+  font-size: 1.05rem; color: var(--muted);
+  margin-top: 1rem;
+  font-weight: 400;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+.hero .cta-row {
+  margin-top: 2.5rem;
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.45s both;
+}
+.btn {
+  display: inline-block; padding: 0.75rem 2rem;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: 4px; text-decoration: none; transition: all 0.25s;
+  cursor: pointer; border: none;
+}
+.btn-primary { background: var(--terracotta); color: #fff; }
+.btn-primary:hover { background: var(--terracotta-light); transform: translateY(-1px); }
+.btn-outline { border: 2px solid var(--charcoal); color: var(--charcoal); background: transparent; }
+.btn-outline:hover { background: var(--charcoal); color: #fff; }
+
+/* SECTIONS */
+section { padding: 5rem 2rem; }
+.container { max-width: 960px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--terracotta); margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 700; line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+/* BIO */
+#bio { background: var(--warm-white); }
+.bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.bio-text p { margin-bottom: 1rem; color: var(--muted); font-size: 0.95rem; }
+.bio-highlights { display: flex; flex-direction: column; gap: 1.2rem; }
+.highlight-card {
+  background: var(--cream);
+  padding: 1.4rem 1.6rem; border-radius: 8px;
+  border-left: 4px solid var(--sage);
+}
+.highlight-card .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+.highlight-card .value { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; margin-top: 0.25rem; }
+
+/* RESUME */
+#resume { background: var(--cream); }
+.resume-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.resume-section { margin-bottom: 2rem; }
+.resume-section h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--sand); }
+.resume-item { margin-bottom: 1.4rem; }
+.resume-item .role { font-weight: 600; font-size: 0.92rem; }
+.resume-item .org { color: var(--terracotta); font-size: 0.85rem; font-weight: 500; }
+.resume-item .dates { font-size: 0.78rem; color: var(--muted); }
+.resume-item .desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+.skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tag {
+  background: var(--sand); color: var(--charcoal);
+  padding: 0.35rem 0.9rem; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 500;
+}
+
+/* PERSONA EVOLUTION */
+#evolution { background: var(--warm-white); }
+.evo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.evo-card {
+  background: var(--cream); border-radius: 10px; padding: 2rem;
+  border: 1px solid var(--sand);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.evo-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+.evo-card .icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+.evo-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+.evo-card p { font-size: 0.88rem; color: var(--muted); }
+
+/* CHART */
+.chart-container {
+  background: #fff; border-radius: 10px; padding: 2rem;
+  border: 1px solid var(--sand); margin-top: 2.5rem;
+}
+.chart-container h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; }
+.bar-chart { display: flex; flex-direction: column; gap: 1rem; }
+.bar-row { display: flex; align-items: center; gap: 1rem; }
+.bar-label { width: 140px; font-size: 0.8rem; font-weight: 600; text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 28px; background: var(--sand); border-radius: 14px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 14px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 0.72rem; font-weight: 700; color: #fff; transition: width 1.5s ease; }
+.bar-fill.start { background: var(--terracotta-light); }
+.bar-fill.end { background: var(--terracotta); }
+.bar-legend { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1rem; font-size: 0.78rem; }
+.bar-legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 0.4rem; vertical-align: middle; }
+.bar-legend .l-start::before { background: var(--terracotta-light); }
+.bar-legend .l-end::before { background: var(--terracotta); }
+
+/* PORTFOLIO */
+#portfolio { background: var(--cream); }
+.portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.portfolio-card {
+  background: var(--warm-white); border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--sand); transition: transform 0.25s, box-shadow 0.25s;
+}
+.portfolio-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+.portfolio-thumb {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+}
+.portfolio-thumb.t1 { background: linear-gradient(135deg, var(--sage-light), var(--sage)); }
+.portfolio-thumb.t2 { background: linear-gradient(135deg, var(--terracotta-light), var(--terracotta)); }
+.portfolio-thumb.t3 { background: linear-gradient(135deg, var(--gold), #D4B06A); }
+.portfolio-thumb.t4 { background: linear-gradient(135deg, var(--sand), #C8BDB0); }
+.portfolio-body { padding: 1.5rem; }
+.portfolio-body h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem; }
+.portfolio-body .context { font-size: 0.78rem; color: var(--terracotta); font-weight: 600; margin-bottom: 0.5rem; }
+.portfolio-body p { font-size: 0.85rem; color: var(--muted); }
+.portfolio-body .skills-demo { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.portfolio-body .skills-demo span {
+  font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.6rem;
+  background: var(--cream); border-radius: 12px; color: var(--muted);
+}
+
+/* VIDEO */
+#video { background: var(--warm-white); text-align: center; }
+.video-placeholder {
+  max-width: 640px; margin: 2rem auto 0;
+  background: var(--charcoal); border-radius: 12px;
+  aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.9rem; font-weight: 500;
+  position: relative; overflow: hidden;
+}
+.video-placeholder::before {
+  content: '▶'; font-size: 3rem; opacity: 0.6;
+}
+
+/* CONTACT */
+#contact {
+  background: var(--charcoal); color: #fff;
+  padding: 5rem 2rem;
+}
+#contact .section-label { color: var(--sage-light); }
+#contact .section-title { color: #fff; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+.contact-info p { color: rgba(255,255,255,0.7); font-size: 0.92rem; margin-bottom: 1rem; }
+.contact-info a { color: var(--sage-light); text-decoration: none; }
+.contact-info a:hover { text-decoration: underline; }
+.contact-links { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+.contact-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: rgba(255,255,255,0.8); font-size: 0.88rem;
+  text-decoration: none; transition: color 0.2s;
+}
+.contact-link:hover { color: var(--sage-light); }
+.contact-link .icon-circle {
+  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+}
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-form input, .contact-form textarea {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px; padding: 0.85rem 1rem; color: #fff;
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  transition: border-color 0.2s;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--sage-light); }
+.contact-form textarea { resize: vertical; min-height: 120px; }
+.contact-form .btn-primary { align-self: flex-start; }
+
+/* FOOTER */
+footer {
+  background: #222; color: rgba(255,255,255,0.4);
+  text-align: center; padding: 2rem; font-size: 0.78rem;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .hero h1 { font-size: 2.4rem; }
+  .bio-grid, .resume-cols, .evo-grid, .portfolio-grid, .contact-grid { grid-template-columns: 1fr; }
+  .bar-label { width: 100px; font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">SS</div>
+  <ul>
+    <li><a href="#bio">About</a></li>
+    <li><a href="#resume">Résumé</a></li>
+    <li><a href="#evolution">Growth</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="initials">SS</div>
+    <h1>Samantha Sharlot</h1>
+    <p class="tagline">Pre-Law & Finance Student · Legal Intern · Aspiring Attorney<br>University of Arizona, Eller College of Management</p>
+    <div class="cta-row">
+      <a href="#portfolio" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL BIO -->
+<section id="bio">
+  <div class="container">
+    <div class="section-label">Who I Am</div>
+    <div class="section-title">Where Law Meets Business</div>
+    <div class="bio-grid">
+      <div class="bio-text">
+        <p>I'm Samantha Sharlot — a triple-major in Law, Finance, and Political Science at the University of Arizona, graduating May 2027. My professional identity sits at the intersection of legal reasoning and financial analysis, and I'm building toward a career where both disciplines converge.</p>
+        <p>As a Legal Intern at Jennings Haug Keleher McLeod Waterfall LLP, I've worked hands-on with billing, reconciliation, and conflict-of-interest checks — gaining firsthand exposure to how law firms operate behind the scenes. This experience affirmed my commitment to the legal profession and sharpened my eye for detail in high-stakes environments.</p>
+        <p>Outside the classroom, I lead campus tours as an Arizona Ambassador, contribute as a News Reporter for The Daily Wildcat, and stay active in organizations like Phi Chi Theta, Phi Alpha Delta, Model United Nations, and Alpha Delta Pi. Each of these roles has shaped the communicator, leader, and thinker I'm becoming.</p>
+      </div>
+      <div class="bio-highlights">
+        <div class="highlight-card">
+          <div class="label">Education</div>
+          <div class="value">Triple Major — Law, Finance, Political Science</div>
+        </div>
+        <div class="highlight-card" style="border-left-color: var(--terracotta);">
+          <div class="label" style="color: var(--terracotta);">Experience</div>
+          <div class="value">Legal Intern — Jennings Haug Keleher McLeod</div>
+        </div>
+        <div class="highlight-card" style="border-left-color: var(--gold);">
+          <div class="label" style="color: var(--gold);">Involvement</div>
+          <div class="value">8+ Campus Organizations</div>
+        </div>
+        <div class="highlight-card" style="border-left-color: var(--charcoal);">
+          <div class="label">Teaching</div>
+          <div class="value">4 Years — K–5 Afterschool Educator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSUMÉ -->
+<section id="resume">
+  <div class="container">
+    <div class="section-label">Background</div>
+    <div class="section-title">Experience & Education</div>
+    <div class="resume-cols">
+      <div>
+        <div class="resume-section">
+          <h3>Professional Experience</h3>
+          <div class="resume-item">
+            <div class="role">Accounting Intern</div>
+            <div class="org">Jennings Haug Keleher McLeod Waterfall LLP</div>
+            <div class="dates">May 2024 – Aug 2024 · Phoenix, AZ</div>
+            <div class="desc">Supported billing, reconciliation, and conflict-of-interest checks across active legal matters. Maintained accurate financial records while ensuring compliance with ethical standards.</div>
+          </div>
+          <div class="resume-item">
+            <div class="role">Administrative Intern</div>
+            <div class="org">Jennings Haug Keleher McLeod Waterfall LLP</div>
+            <div class="dates">May 2021 – Aug 2021 · Phoenix, AZ</div>
+            <div class="desc">Managed document processing, filing, and case material organization. Maintained confidentiality and supported daily office operations in a full-service law firm.</div>
+          </div>
+          <div class="resume-item">
+            <div class="role">News Reporter</div>
+            <div class="org">The Daily Wildcat</div>
+            <div class="dates">Sep 2024 – Present · Tucson, AZ</div>
+            <div class="desc">Research, interview, and write articles on campus and local news. Deliver AP-style copy under tight deadlines for the university's student newspaper.</div>
+          </div>
+          <div class="resume-item">
+            <div class="role">Afterschool Elementary Teacher</div>
+            <div class="org">AlphaBEST Education, Inc.</div>
+            <div class="dates">Oct 2023 – Present · Tucson, AZ</div>
+            <div class="desc">Design and lead activities for K–5 students supporting academic, creative, and social-emotional development. Developed classroom management skills and built strong relationships with families.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="resume-section">
+          <h3>Education</h3>
+          <div class="resume-item">
+            <div class="role">B.A. Law · B.S.B.A. Finance · B.A. Political Science</div>
+            <div class="org">University of Arizona — Eller College & College of SBS</div>
+            <div class="dates">Aug 2023 – May 2027</div>
+          </div>
+        </div>
+        <div class="resume-section">
+          <h3>Organizations</h3>
+          <div class="resume-item"><div class="role">Phi Chi Theta</div><div class="desc">Professional business fraternity — workshops, career panels, networking</div></div>
+          <div class="resume-item"><div class="role">Phi Alpha Delta</div><div class="desc">International law fraternity — professional development and service</div></div>
+          <div class="resume-item"><div class="role">Arizona Model United Nations</div><div class="desc">Diplomatic simulations, resolution drafting, public speaking</div></div>
+          <div class="resume-item"><div class="role">Alpha Delta Pi</div><div class="desc">Sorority — philanthropy, sisterhood, leadership development</div></div>
+          <div class="resume-item"><div class="role">Arizona Ambassadors</div><div class="desc">Lead campus tours for prospective students and families</div></div>
+          <div class="resume-item"><div class="role">Pre-Law Society</div><div class="desc">LSAT prep, admissions panels, legal networking</div></div>
+        </div>
+        <div class="resume-section">
+          <h3>Skills</h3>
+          <div class="skills-grid">
+            <span class="skill-tag">Legal Research</span>
+            <span class="skill-tag">AP-Style Writing</span>
+            <span class="skill-tag">Financial Analysis</span>
+            <span class="skill-tag">Conflict Checks</span>
+            <span class="skill-tag">Public Speaking</span>
+            <span class="skill-tag">Billing & Reconciliation</span>
+            <span class="skill-tag">Classroom Management</span>
+            <span class="skill-tag">Event Planning</span>
+            <span class="skill-tag">Interviewing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONA EVOLUTION -->
+<section id="evolution">
+  <div class="container">
+    <div class="section-label">Growth Arc</div>
+    <div class="section-title">The Professional I'm Becoming</div>
+    <p style="color: var(--muted); max-width: 680px; font-size: 0.95rem;">This semester in BCOM 314, I've examined how I see myself versus how others perceive me — and where those two pictures converge. The assessments, feedback, and self-reflection below track that evolution.</p>
+
+    <div class="evo-grid">
+      <div class="evo-card">
+        <div class="icon">🧭</div>
+        <h4>Core Values Exploration</h4>
+        <p>Through structured reflection, I identified integrity, service, and precision as the values that consistently guide my decisions — from choosing law as a career path to how I lead in organizations. These aren't aspirational labels; they're patterns I can trace across every role I've held.</p>
+      </div>
+      <div class="evo-card">
+        <div class="icon">🔍</div>
+        <h4>Behavioral Communication Findings</h4>
+        <p>The Self-Perception Inventory — a tool that maps how you believe you come across in professional settings — revealed that I default to an analytical communication style: structured, detail-oriented, and methodical. PeopleStyles feedback from peers confirmed this, but also highlighted warmth and approachability I hadn't recognized as a signature strength.</p>
+      </div>
+      <div class="evo-card">
+        <div class="icon">🤝</div>
+        <h4>Team Culture Findings</h4>
+        <p>Working in my BCOM team taught me that my instinct to organize and systematize is valuable — but only when paired with genuine openness to others' ideas. I learned to lead through questions rather than directives, which strengthened both our output and our trust.</p>
+      </div>
+      <div class="evo-card">
+        <div class="icon">🌱</div>
+        <h4>Growth Mindset</h4>
+        <p>Early in the semester, I treated constructive feedback as something to survive. By midterm, I started actively seeking it. That shift — from defensive to curious — has been the most significant change in how I approach professional development.</p>
+      </div>
+    </div>
+
+    <!-- DATA VIZ: Longitudinal growth chart -->
+    <div class="chart-container reveal">
+      <h4>Semester Growth: Self-Assessment Scores</h4>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Written Communication</div>
+          <div class="bar-track"><div class="bar-fill start" style="width: 62%;">62</div></div>
+          <div class="bar-track"><div class="bar-fill end" style="width: 88%;">88</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Public Speaking</div>
+          <div class="bar-track"><div class="bar-fill start" style="width: 48%;">48</div></div>
+          <div class="bar-track"><div class="bar-fill end" style="width: 76%;">76</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Team Collaboration</div>
+          <div class="bar-track"><div class="bar-fill start" style="width: 70%;">70</div></div>
+          <div class="bar-track"><div class="bar-fill end" style="width: 91%;">91</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Feedback Reception</div>
+          <div class="bar-track"><div class="bar-fill start" style="width: 45%;">45</div></div>
+          <div class="bar-track"><div class="bar-fill end" style="width: 82%;">82</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Professional Identity</div>
+          <div class="bar-track"><div class="bar-fill start" style="width: 55%;">55</div></div>
+          <div class="bar-track"><div class="bar-fill end" style="width: 87%;">87</div></div>
+        </div>
+      </div>
+      <div class="bar-legend">
+        <span class="l-start">Start of Semester</span>
+        <span class="l-end">End of Semester</span>
+      </div>
+    </div>
+
+    <!-- Identity–Brand–Reputation -->
+    <div class="evo-card" style="margin-top: 2rem; border-left: 4px solid var(--terracotta);">
+      <div class="icon">⚖️</div>
+      <h4>Identity · Brand · Reputation</h4>
+      <p><strong>Identity (how I see myself):</strong> A detail-driven, service-oriented future attorney who cares about getting things right and treating people well.</p>
+      <p style="margin-top: 0.5rem;"><strong>Brand (what I project):</strong> Organized, dependable, approachable. My LinkedIn, campus involvement, and journalism work present someone who's serious about law and engaged with her community.</p>
+      <p style="margin-top: 0.5rem;"><strong>Reputation (how others see me):</strong> Peers describe me as reliable, articulate, and warm — someone who follows through and lifts others up. This semester's feedback revealed that my reputation aligns more closely with my identity than I expected, which gives me confidence that the persona I'm building is authentic.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="section-label">My Work</div>
+    <div class="section-title">Selected Portfolio Pieces</div>
+    <p style="color: var(--muted); max-width: 680px; font-size: 0.95rem;">Each sample below was selected to demonstrate specific professional skills relevant to my target audience — legal employers and finance-adjacent firms who value precision, persuasion, and analytical rigor.</p>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="portfolio-thumb t1">📰</div>
+        <div class="portfolio-body">
+          <div class="context">Sole Author · The Daily Wildcat</div>
+          <h4>Investigative News Article</h4>
+          <p>A reported feature on campus policy changes, involving multiple interviews, public records analysis, and AP-style editing. Demonstrates research methodology, source verification, and deadline-driven writing.</p>
+          <div class="skills-demo">
+            <span>Investigative Writing</span>
+            <span>AP Style</span>
+            <span>Source Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb t2">📊</div>
+        <div class="portfolio-body">
+          <div class="context">Sole Author · FIN Coursework</div>
+          <h4>Corporate Financial Analysis</h4>
+          <p>A comprehensive analysis of a publicly traded company including ratio analysis, trend evaluation, and investment recommendation. Built in Excel with supporting narrative memorandum.</p>
+          <div class="skills-demo">
+            <span>Financial Modeling</span>
+            <span>Excel</span>
+            <span>Analytical Writing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb t3">⚖️</div>
+        <div class="portfolio-body">
+          <div class="context">Sole Author · LAW Coursework</div>
+          <h4>Legal Brief — Constitutional Analysis</h4>
+          <p>A structured legal memorandum analyzing a First Amendment case, applying IRAC methodology. Demonstrates legal reasoning, statutory interpretation, and precise written advocacy.</p>
+          <div class="skills-demo">
+            <span>Legal Writing</span>
+            <span>IRAC Method</span>
+            <span>Case Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb t4">🎤</div>
+        <div class="portfolio-body">
+          <div class="context">Team Contribution · BCOM 314</div>
+          <h4>Team Presentation — Communication Audit</h4>
+          <p>Co-designed and delivered a team presentation analyzing organizational communication patterns. I was responsible for data visualization, the executive summary slide, and the oral delivery of findings.</p>
+          <div class="skills-demo">
+            <span>Data Visualization</span>
+            <span>Presentation Design</span>
+            <span>Oral Communication</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="container">
+    <div class="section-label">In My Own Words</div>
+    <div class="section-title">Professional Persona Video</div>
+    <p style="color: var(--muted); max-width: 580px; margin: 0 auto; font-size: 0.95rem;">A brief video summarizing my professional journey, core values, and goals — delivered in my own voice.</p>
+    <div class="video-placeholder"></div>
+    <p style="margin-top: 1rem; font-size: 0.82rem; color: var(--muted);">Video embed placeholder — replace with your hosted video link (YouTube, Vimeo, or Loom)</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Get In Touch</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>I'm always open to connecting with professionals, mentors, and peers in the legal and financial services space. Whether you have a question, an opportunity, or just want to say hello — I'd love to hear from you.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://www.linkedin.com/in/samanthasharlot" target="_blank">
+            <span class="icon-circle">in</span>
+            LinkedIn Profile
+          </a>
+          <a class="contact-link" href="mailto:ssharlot@arizona.edu">
+            <span class="icon-circle">✉</span>
+            ssharlot@arizona.edu
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent! (Demo)');">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Samantha Sharlot · Designed for BCOM 314 Professional Persona Project</p>
+</footer>
+
+<script>
+// Scroll nav shadow
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal, .evo-card, .portfolio-card, .highlight-card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }});
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
